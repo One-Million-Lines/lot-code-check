@@ -1,0 +1,38 @@
+[
+  {
+    "package_id": "correct",
+    "work_order": "WO-0781",
+    "label": "correct.png",
+    "ocr": "correct-ocr.png",
+    "barcode_image": "correct-barcode.png",
+    "decoded_barcode": "2001234567893",
+    "expected_decision": "PASS"
+  },
+  {
+    "package_id": "wrong-lot",
+    "work_order": "WO-0781",
+    "label": "wrong-lot.png",
+    "ocr": "wrong-lot-ocr.png",
+    "barcode_image": "wrong-lot-barcode.png",
+    "decoded_barcode": "2001234567893",
+    "expected_decision": "REJECT"
+  },
+  {
+    "package_id": "wrong-barcode",
+    "work_order": "WO-0781",
+    "label": "wrong-barcode.png",
+    "ocr": "wrong-barcode-ocr.png",
+    "barcode_image": "wrong-barcode-barcode.png",
+    "decoded_barcode": "2001234567886",
+    "expected_decision": "REJECT"
+  },
+  {
+    "package_id": "torn-label",
+    "work_order": "WO-0781",
+    "label": "torn-label.png",
+    "ocr": "torn-label-ocr.png",
+    "barcode_image": "torn-label-barcode.png",
+    "decoded_barcode": "2001234567893",
+    "expected_decision": "REVIEW"
+  }
+]

@@ -14,6 +14,7 @@ A label with the previous batch's lot number can still carry the expected produc
 
 ```bash
 python -m lot_code_check verify --orders examples/orders.json --observations examples/observations.json --policy examples/policy.json --out output/demo
+python -m pip install -r requirements-test.txt
 python -m unittest discover -s tests -v
 ```
 
@@ -50,6 +51,25 @@ flowchart LR
 Import OCR and barcode observations from other vendors using the JSON contract. Parenthesized, already-decoded GS1 element strings containing GTIN, optional expiration and lot are supported alongside plain EAN-13. The built-in scan algorithm decodes EAN-13 only and expects clean horizontal bars with quiet zones; use a validated industrial reader for other symbologies.
 
 Export package identity, decisions, verified fields, source evidence and work orders to an integration layer such as [Part Trace Replay](https://github.com/One-Million-Lines/part-trace-replay). The current report is an offline exception review. Actual packaging line acceptance requires representative captures, validated reader configuration, and a controlled quality process.
+
+## Four packaging label fixtures
+
+| Correct package | Wrong printed lot | Wrong barcode | Torn label |
+| --- | --- | --- | --- |
+| ![Correct package](examples/synthetic_images/correct.png) | ![Wrong printed lot](examples/synthetic_images/wrong-lot.png) | ![Wrong barcode](examples/synthetic_images/wrong-barcode.png) | ![Torn label](examples/synthetic_images/torn-label.png) |
+
+Each carton has a full label image, corresponding OCR crop and separate EAN-13 crop. The tests decode the real barcode pixels. With Tesseract available, the OCR integration test scans the actual printed crops and verifies each expected pass, reject or review. The Python 3.12 CI job installs Tesseract.
+
+All images are deterministic, procedurally generated test fixtures with explicit expected results. They do not represent photographs of customer equipment. The images, manifest and generation script are committed to the repository.
+
+```bash
+python -m pip install -r requirements-test.txt
+python -m lot_code_check scan --label examples/synthetic_images/correct-ocr.png --barcode examples/synthetic_images/correct-barcode.png --package correct --order WO-0781 --out output/package-scan.json
+python -m lot_code_check verify --orders examples/synthetic_images/orders.json --observations output/package-scan.json --policy examples/policy.json --out output/package-report
+python -m unittest discover -s tests -v
+```
+
+The source generator can be run with `python -m examples.generate_synthetic_images` from the repository root. Existing committed fixtures can be tested without regenerating them. See the manifest under `examples/synthetic_images/` for sample-level context and expected results.
 
 ## License
 

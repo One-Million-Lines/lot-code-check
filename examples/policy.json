@@ -1,0 +1,4 @@
+{
+  "min_confidence": 0.85,
+  "require_barcode_lot": false
+}

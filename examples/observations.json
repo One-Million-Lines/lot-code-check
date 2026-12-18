@@ -1,0 +1,102 @@
+[
+  {
+    "package_id": "PKG-001",
+    "work_order": "WO-2048",
+    "ocr": {
+      "gtin": {
+        "value": "4006381333931",
+        "confidence": 0.99
+      },
+      "lot": {
+        "value": "BATCH-026",
+        "confidence": 0.99
+      },
+      "expiry": {
+        "value": "2027-11-30",
+        "confidence": 0.99
+      }
+    },
+    "barcode": "4006381333931",
+    "evidence_ref": "synthetic://packaging/PKG-001"
+  },
+  {
+    "package_id": "PKG-002",
+    "work_order": "WO-2048",
+    "ocr": {
+      "gtin": {
+        "value": "4006381333931",
+        "confidence": 0.99
+      },
+      "lot": {
+        "value": "BATCH-025",
+        "confidence": 0.99
+      },
+      "expiry": {
+        "value": "2027-11-30",
+        "confidence": 0.99
+      }
+    },
+    "barcode": "4006381333931",
+    "evidence_ref": "synthetic://packaging/PKG-002"
+  },
+  {
+    "package_id": "PKG-003",
+    "work_order": "WO-2048",
+    "ocr": {
+      "gtin": {
+        "value": "4006381333931",
+        "confidence": 0.99
+      },
+      "lot": {
+        "value": "BATCH-026",
+        "confidence": 0.99
+      },
+      "expiry": {
+        "value": "2027-11-30",
+        "confidence": 0.38
+      }
+    },
+    "barcode": "4006381333931",
+    "evidence_ref": "synthetic://packaging/PKG-003"
+  },
+  {
+    "package_id": "PKG-004",
+    "work_order": "WO-2048",
+    "ocr": {
+      "gtin": {
+        "value": "4006381333931",
+        "confidence": 0.99
+      },
+      "lot": {
+        "value": "BATCH-026",
+        "confidence": 0.99
+      },
+      "expiry": {
+        "value": "2027-11-30",
+        "confidence": 0.99
+      }
+    },
+    "barcode": "4006381333932",
+    "evidence_ref": "synthetic://packaging/PKG-004"
+  },
+  {
+    "package_id": "PKG-005",
+    "work_order": "WO-2048",
+    "ocr": {
+      "gtin": {
+        "value": "4006381333931",
+        "confidence": 0.99
+      },
+      "lot": {
+        "value": "BATCH-026",
+        "confidence": 0.99
+      },
+      "expiry": {
+        "value": "2027-11-30",
+        "confidence": 0.99
+      }
+    },
+    "barcode": "(01)04006381333931(17)271130(10)BATCH-025",
+    "evidence_ref": "synthetic://packaging/PKG-005"
+  }
+]

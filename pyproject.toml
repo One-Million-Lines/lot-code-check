@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lot-code-check"
+version = "0.1.0"
+description = "Packaging label, batch and barcode verification"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "AI.DATA.VISION"}]
+dependencies = []
+
+[project.optional-dependencies]
+images = ["Pillow>=10"]
+
+[project.urls]
+Repository = "https://github.com/One-Million-Lines/lot-code-check"
+
+[project.scripts]
+lot-code-check = "lot_code_check.__main__:main"
+
+[tool.setuptools]
+packages = ["lot_code_check"]
